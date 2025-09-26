@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Pokedex interactiva con información de Pokémon">
+    <title>Pokedex</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="pokedex">
+        <!-- Header con título -->
+        <header class="pokedex__header">
+            <h1 class="pokedex__title">Pokedex</h1>
+        </header>
+
+        <!-- Contenedor principal -->
+        <main class="pokedex__main">
+            <!-- Sección de lista de Pokémon -->
+            <section class="pokedex__list-section">
+                <h2 class="pokedex__subtitle">Lista de Pokémon</h2>
+                <div class="pokedex__search">
+                    <input type="text" class="pokedex__search-input" placeholder="Buscar Pokémon...">
+                </div>
+                <div class="pokedex__list" id="pokemonList">
+                    <!-- Los Pokémon se cargarán aquí dinámicamente -->
+                </div>
+                <button class="pokedex__load-more">Cargar más Pokémon</button>
+            </section>
+
+            <!-- Sección de detalles del Pokémon -->
+            <section class="pokedex__detail-section">
+                <h2 class="pokedex__subtitle">Detalles del Pokémon</h2>
+                <div class="pokedex__detail" id="pokemonDetail">
+                    <!-- Los detalles se cargarán aquí al seleccionar un Pokémon -->
+                    <p class="pokedex__placeholder">Selecciona un Pokémon para ver sus detalles</p>
+                </div>
+            </section>
+
+            <!-- Sección de favoritos -->
+            <section class="pokedex__favorites-section">
+                <h2 class="pokedex__subtitle">⭐ Pokémon Favoritos</h2>
+                <div class="pokedex__favorites" id="favoritesList">
+                    <!-- Los Pokémon favoritos se mostrarán aquí -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

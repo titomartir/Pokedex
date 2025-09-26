@@ -1,0 +1,925 @@
+/* Variables CSS para colores y tamaños */
+:root {
+    --primary-color: #e3350d;
+    --secondary-color: #ffcb05;
+    --background-color: #f5f5f5;
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Bloque principal: pokedex */
+.pokedex {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Elemento: pokedex__header */
+.pokedex__header {
+    text-align: center;
+    margin-bottom: 30px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+/* Elemento: pokedex__title */
+.pokedex__title {
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Elemento: pokedex__main */
+.pokedex__main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Elemento: pokedex__list-section */
+.pokedex__list-section {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+/* Elemento: pokedex__subtitle */
+.pokedex__subtitle {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+/* Elemento: pokedex__search */
+.pokedex__search {
+    margin-bottom: 20px;
+}
+
+/* Elemento: pokedex__search-input */
+.pokedex__search-input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.pokedex__search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Elemento: pokedex__list */
+.pokedex__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Elemento: pokedex__load-more */
+.pokedex__load-more {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.pokedex__load-more:hover {
+    background-color: #c12a0b;
+}
+
+/* Elemento: pokedex__detail-section */
+.pokedex__detail-section {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+/* Elemento: pokedex__detail */
+.pokedex__detail {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Elemento: pokedex__placeholder */
+.pokedex__placeholder {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Elemento: pokedex__favorites-section */
+.pokedex__favorites-section {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+/* Elemento: pokedex__favorites */
+.pokedex__favorites {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+/* Clases para las tarjetas de Pokémon (las crearemos dinámicamente) */
+.pokemon-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-5px);
+}
+
+.pokemon-card__image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.pokemon-card__name {
+    font-weight: bold;
+    margin-top: 5px;
+    color: var(--text-color);
+}
+
+.pokemon-card__number {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* Modificador para tarjetas favoritas */
+.pokemon-card--favorite {
+    border: 2px solid var(--secondary-color);
+    background-color: #fff9e6;
+}
+
+/* Estilos para tipos de Pokémon */
+.type {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin: 2px;
+    color: white;
+    text-transform: capitalize;
+}
+
+/* Colores para cada tipo */
+.type--normal { background-color: #A8A878; }
+.type--fire { background-color: #F08030; }
+.type--water { background-color: #6890F0; }
+.type--electric { background-color: #F8D030; }
+.type--grass { background-color: #78C850; }
+.type--ice { background-color: #98D8D8; }
+.type--fighting { background-color: #C03028; }
+.type--poison { background-color: #A040A0; }
+.type--ground { background-color: #E0C068; }
+.type--flying { background-color: #A890F0; }
+.type--psychic { background-color: #F85888; }
+.type--bug { background-color: #A8B820; }
+.type--rock { background-color: #B8A038; }
+.type--ghost { background-color: #705898; }
+.type--dragon { background-color: #7038F8; }
+.type--dark { background-color: #705848; }
+.type--steel { background-color: #B8B8D0; }
+.type--fairy { background-color: #EE99AC; }
+
+/* Estilos para detalles del Pokémon */
+.pokemon-detail {
+    text-align: center;
+}
+
+.pokemon-detail__header {
+    margin-bottom: 20px;
+}
+
+.pokemon-detail__image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.pokemon-detail__name {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.pokemon-detail__number {
+    color: #666;
+    font-size: 1rem;
+}
+
+.pokemon-detail__types {
+    margin-bottom: 15px;
+}
+
+.pokemon-detail__stats {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.stat__name {
+    text-transform: capitalize;
+}
+
+.pokemon-detail__physical p {
+    margin-bottom: 5px;
+}
+
+.loading, .error {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+}
+
+.error {
+    color: red;
+}
+
+/* Estilos para el renderizado dinámico */
+
+/* Skeleton loading */
+.skeleton {
+    pointer-events: none;
+}
+
+.skeleton__image {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.skeleton__text {
+    height: 12px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    margin: 8px auto;
+}
+
+.skeleton__text--short {
+    width: 60%;
+}
+
+.skeleton__text--long {
+    width: 80%;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Tarjetas de error */
+.error-card {
+    text-align: center;
+    opacity: 0.7;
+}
+
+.error-card__icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.error-card__name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.error-card__message {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Sin resultados */
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-style: italic;
+    grid-column: 1 / -1;
+}
+
+/* Mejoras en las tarjetas de Pokémon */
+.pokemon-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.pokemon-card__favorite-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #ccc;
+    transition: color 0.3s;
+}
+
+.pokemon-card__favorite-btn:hover {
+    color: #ffd700;
+}
+
+.pokemon-card__stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+
+.stat-mini {
+    text-align: center;
+}
+
+.stat-mini__label {
+    display: block;
+    font-weight: bold;
+    color: #666;
+}
+
+.stat-mini__value {
+    display: block;
+    font-weight: bold;
+}
+
+/* Mejoras en los detalles */
+.detail-loading, .detail-error {
+    text-align: center;
+    padding: 40px;
+}
+
+.detail-loading__spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.detail-error__icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.detail-error__retry {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Barras de estadísticas */
+.stat-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.stat-bar__label {
+    width: 100px;
+    font-size: 0.9rem;
+    text-align: right;
+    margin-right: 10px;
+}
+
+.stat-bar__container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    height: 20px;
+    position: relative;
+}
+
+.stat-bar__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), #ff6b6b);
+    border-radius: 10px;
+    transition: width 0.5s ease-in-out;
+}
+
+.stat-bar__value {
+    position: absolute;
+    right: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Habilidades */
+.pokemon-detail__abilities {
+    margin-bottom: 15px;
+}
+
+.ability {
+    display: inline-block;
+    background-color: #e9ecef;
+    padding: 4px 8px;
+    border-radius: 15px;
+    margin: 2px;
+    font-size: 0.9rem;
+}
+
+/* Información física */
+.physical-info {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.physical-info__item {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    flex: 1;
+}
+
+/* Botón de favoritos en detalle */
+.pokemon-detail__favorite-btn {
+    background-color: #f8f9fa;
+    border: 2px solid #dee2e6;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.pokemon-detail__favorite-btn:hover {
+    border-color: #ffd700;
+}
+
+.pokemon-detail__favorite-btn--active {
+    background-color: #fff3cd;
+    border-color: #ffd700;
+    color: #856404;
+}
+
+/* Estilos para el sistema de favoritos */
+
+/* Sección de favoritos */
+.pokedex__favorites-section {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+}
+
+/* Tarjetas de favoritos */
+.favorite-card {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid transparent;
+}
+
+.favorite-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    border-color: var(--secondary-color);
+}
+
+.favorite-card__content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.favorite-card__image {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.favorite-card__info {
+    flex: 1;
+}
+
+.favorite-card__name {
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.favorite-card__number {
+    color: #666;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+.favorite-card__types {
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.favorite-card__remove-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.favorite-card__remove-btn:hover {
+    background: #cc0000;
+}
+
+/* Estado vacío de favoritos */
+.favorites-empty {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-style: italic;
+    grid-column: 1 / -1;
+}
+
+.favorites-empty small {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+/* Botones de favoritos activos */
+.pokemon-card__favorite-btn--active {
+    color: #ffd700 !important;
+}
+
+.pokemon-detail__favorite-btn--active {
+    background-color: #fff3cd !important;
+    border-color: #ffd700 !important;
+    color: #856404 !important;
+}
+
+/* Notificaciones de favoritos */
+.favorite-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-left: 4px solid var(--secondary-color);
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 300px;
+}
+
+.favorite-notification--show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.favorite-notification--added {
+    border-left-color: #28a745;
+}
+
+.favorite-notification--removed {
+    border-left-color: #dc3545;
+}
+
+.favorite-notification__icon {
+    font-size: 1.2rem;
+}
+
+.favorite-notification__text {
+    flex: 1;
+}
+
+/* Grid responsivo para favoritos */
+.pokedex__favorites {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+/* Mejoras responsive */
+@media (max-width: 768px) {
+    .favorite-card__content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .favorite-card__remove-btn {
+        align-self: flex-end;
+        margin-top: -10px;
+        margin-right: -5px;
+    }
+    
+    .pokedex__favorites {
+        grid-template-columns: 1fr;
+    }
+    
+    .favorite-notification {
+        left: 20px;
+        right: 20px;
+        transform: translateY(-100%);
+    }
+    
+    .favorite-notification--show {
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVIDAD ===== */
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+    .pokedex {
+        padding: 15px;
+        max-width: 100%;
+    }
+    
+    .pokedex__main {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .pokedex__detail-section {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    
+    .pokedex__favorites-section {
+        grid-column: 1;
+        grid-row: 3;
+    }
+    
+    .pokedex__list {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px;
+    }
+    
+    .pokemon-detail__image {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .physical-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Móviles (480px - 768px) */
+@media (max-width: 768px) {
+    .pokedex {
+        padding: 10px;
+    }
+    
+    .pokedex__title {
+        font-size: 2rem;
+    }
+    
+    .pokedex__subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .pokedex__list {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    }
+    
+    .pokemon-card {
+        padding: 8px;
+    }
+    
+    .pokemon-card__image {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .pokemon-card__name {
+        font-size: 0.9rem;
+    }
+    
+    .pokemon-detail {
+        padding: 15px;
+    }
+    
+    .pokemon-detail__header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .pokemon-detail__image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .stat-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .stat-bar__label {
+        width: auto;
+        text-align: left;
+        margin-bottom: 5px;
+    }
+    
+    .pokedex__favorites {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Móviles pequeños (hasta 480px) */
+@media (max-width: 480px) {
+    .pokedex__header {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .pokedex__title {
+        font-size: 1.8rem;
+    }
+    
+    .pokedex__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .pokedex__search-input {
+        font-size: 16px; /* Evita zoom en iOS */
+    }
+    
+    .pokemon-card {
+        padding: 5px;
+    }
+    
+    .pokemon-card__image {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .type {
+        font-size: 0.7rem;
+        padding: 1px 6px;
+    }
+    
+    .favorite-card__content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .favorite-notification {
+        left: 10px;
+        right: 10px;
+        top: 10px;
+    }
+}
+
+/* Modo landscape en móviles */
+@media (max-height: 500px) and (orientation: landscape) {
+    .pokedex__main {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .pokedex__list-section {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .pokedex__favorites-section {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Pantallas muy grandes (más de 1200px) */
+@media (min-width: 1200px) {
+    .pokedex {
+        max-width: 1400px;
+    }
+    
+    .pokedex__list {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Modo oscuro del sistema */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-color: #1a1a1a;
+        --text-color: #ffffff;
+        --card-bg: #2d2d2d;
+    }
+    
+    body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+    }
+    
+    .pokedex__search-input {
+        background-color: #3d3d3d;
+        color: white;
+        border-color: #555;
+    }
+    
+    .skeleton__text {
+        background: #3d3d3d;
+    }
+}
+
+// Checklist de funcionalidades - Agrega esto temporalmente a tu script.js
+function projectChecklist() {
+    const checklist = {
+        'HTML semántico': true,
+        'CSS BEM': true,
+        'Conexión API PokeAPI': true,
+        'Lista de Pokémon': true,
+        'Búsqueda en tiempo real': true,
+        'Detalles de Pokémon': true,
+        'Diseño responsive': true,
+        'Sistema de favoritos': false, // ← Lo revisaremos después
+        'Persistencia localStorage': false, // ← Lo revisaremos después
+        'Manejo de errores': true
+    };
+    
+    console.log('=== CHECKLIST DEL PROYECTO ===');
+    Object.entries(checklist).forEach(([feature, status]) => {
+        console.log(`${status ? '✅' : '❌'} ${feature}`);
+    });
+}
+
+// Ejecutar en la consola: projectChecklist()
